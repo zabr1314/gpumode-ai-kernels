@@ -107,4 +107,3 @@ popcorn-cli submit submissions/matmul_v3/submission.py --leaderboard matmul_v3 -
 ## 📬 联系与交流
 - **X (Twitter)**: [@Gprofessor516](https://x.com/Gprofessor516)
 - **Discord**: `zabr_`
-- **AI 工程指南**: [Hermes Engineering](https://hermes-engineering.dev/)
