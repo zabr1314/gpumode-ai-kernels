@@ -105,5 +105,6 @@ popcorn-cli submit submissions/matmul_v3/submission.py --leaderboard matmul_v3 -
 ---
 
 ## 📬 联系与交流
+- **微信 (WeChat)**: `13266072694`
 - **X (Twitter)**: [@Gprofessor516](https://x.com/Gprofessor516)
 - **Discord**: `zabr_`
