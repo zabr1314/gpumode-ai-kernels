@@ -1,9 +1,9 @@
 # GPU MODE AI-Orchestrated CUDA Kernels — PMPP v3
 
 <p align="center">
-  <img src="https://img.shields.io/badge/GPU%20MODE-13x%20Live%20%231%20(Peak%2015)-FFD700?style=for-the-badge&logo=nvidia&logoColor=black" alt="13x Live #1" />
+  <img src="https://img.shields.io/badge/GPU%20MODE-Peak%2015x%20%231%20(11x%20Live)-FFD700?style=for-the-badge&logo=nvidia&logoColor=black" alt="Peak 15x #1 (11x Live)" />
   <img src="https://img.shields.io/badge/Top--2-21%2F32%20(65.6%25)-10B981?style=for-the-badge" alt="21/32 Top-2" />
-  <img src="https://img.shields.io/badge/H100-8%2F8%20All%20Top--3-3B82F6?style=for-the-badge" alt="H100 8/8 Top-3" />
+  <img src="https://img.shields.io/badge/H100%20%26%20L4-16%2F16%20All%20Top--3-3B82F6?style=for-the-badge" alt="H100 & L4 16/16 Top-3" />
   <img src="https://img.shields.io/badge/Ranked-32%2F32%20Full%20Pass-76B900?style=for-the-badge" alt="32/32 Ranked" />
   <img src="https://img.shields.io/badge/Built%20Via-Multi--AI%20Orchestration-6366F1?style=for-the-badge" alt="Multi-AI Orchestration" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" />
@@ -11,9 +11,11 @@
 
 > **我不会手写底层 CUDA —— 我是一名 AI 时代的探索者与高阶认知调度实践者。**
 >
-> 这个仓库记录了一次真实硬件极限实验：**不靠手写一行底层代码，只靠打破「人类固有思维 × AI 上下文惯性」双重死锁、搭建多 AI 红蓝对抗与真实硅片反馈闭环，在全网最硬核、100% 客观的 [GPU MODE](https://www.gpumode.com/) 官方算子排行榜（PMPP v3，8 算子 × 4 卡共 32 个分榜，账号 `zabr_`）打下 13 项全球 `#1`（峰值 15 项）、21 / 32 全球前二、23 / 32 全球前三、H100 8 / 8 全员全球前三，并在零本地真机纯盲打条件下杀进 B200 直方图全球 `#3`（距榜首仅差 32 纳秒）。**
+> 这个仓库记录了一次真实硬件极限实验：**不靠手写一行底层代码，只靠打破「人类固有思维 × AI 上下文惯性」双重死锁、搭建多 AI 红蓝对抗与真实硅片反馈闭环，在全网最硬核、100% 客观的 [GPU MODE](https://www.gpumode.com/) 官方算子排行榜（PMPP v3，8 算子 × 4 卡共 32 个分榜，账号 `zabr_`）达成峰值 15 项全球 `#1`（实时 11 项）、21 / 32 全球前二、23 / 32 全球前三、H100 + L4 双卡 16 / 16 全员全球前三，并在零本地真机纯盲打条件下将 B200 直方图压至 `10.235 μs`。**
 >
-> *English TL;DR: Zero hand-written CUDA/PTX. Through high-level AI orchestration, multi-agent red-blue teaming, and real NVIDIA A100 / H100 / L4 / B200 silicon feedback loops on [gpumode.com](https://www.gpumode.com/) (`zabr_`), we achieved **32/32 ranked entries** (6/6 Public + Secret pass), **13 live `#1` crowns** (peak 15), **21/32 Top-2 (65.6%)**, **23/32 Top-3 (71.9%)**, **8/8 Top-3 sweep on H100**, and **blind-coded B200 `histogram_v3` `#3` within 32 nanoseconds (`0.032 μs`) of `#1`** without owning a local B200.*
+> 📖 **深度技术复盘**：[**《GPU MODE 实战硬核顿悟录：四代 NVIDIA GPU 硅片铁律（A100 / H100 / L4 / B200）》**](docs/EPIPHANIES.md) —— 整理了数百次真实硅片对照实证的反直觉缓存/原子/功耗墙定律与方法论（零注水、纯干货）。
+>
+> *English TL;DR: Zero hand-written CUDA/PTX. Through high-level AI orchestration, multi-agent red-blue teaming, and real NVIDIA A100 / H100 / L4 / B200 silicon feedback loops on [gpumode.com](https://www.gpumode.com/) (`zabr_`), we achieved **32/32 ranked entries** (6/6 Public + Secret pass), **peak 15 `#1` crowns (11 live)**, **21/32 Top-2 (65.6%)**, **23/32 Top-3 (71.9%)**, **16/16 Top-3 sweep across both H100 & L4**, and **blind-coded B200 `histogram_v3` down to `10.235 μs`** without owning a local B200. Read our hardware lessons in [`docs/EPIPHANIES.md`](docs/EPIPHANIES.md).*
 
 ---
 
@@ -23,19 +25,19 @@
 
 | 底层算子 | NVIDIA A100 | NVIDIA H100 | NVIDIA L4 | NVIDIA B200 *(零本地真机盲打)* |
 |---|---|---|---|---|
-| **`sort_v3`** | 🥇 **#1** (`1,942.2 μs`) | 🥇 **#1** (`901.5 μs`) | 🥇 **#1** (`5,438.1 μs`) | #5 (`752.4 μs`) |
-| **`histogram_v3`** | 🥇 **#1** (`18.06 μs`) | 🥇 **#1** (`11.74 μs`) | 🥇 **#1** (`62.46 μs`) | 🥉 **#3** (`10.25 μs`, 差 32 ns) |
-| **`prefixsum_v3`** | 🥇 **#1** (`1,269.2 μs`) | 🥇 **#1** (`718.1 μs`) | 🥈 **#2** (`8,895.5 μs`) | #6 (`319.6 μs`) |
+| **`sort_v3`** | 🥇 **#1** (`1,942.2 μs`) | 🥈 **#2** (`901.5 μs`, 差 3.78 μs) | 🥇 **#1** (`5,438.1 μs`) | #5 (`752.4 μs`) |
+| **`histogram_v3`** | 🥇 **#1** (`18.06 μs`) | 🥇 **#1** (`11.74 μs`) | 🥇 **#1** (`62.46 μs`) | #4 (`10.235 μs`) |
+| **`prefixsum_v3`** | 🥇 **#1** (`1,269.2 μs`) | 🥈 **#2** (`718.1 μs`, 差 1.70 μs) | 🥉 **#3** (`8,839.5 μs`) | #6 (`319.6 μs`) |
 | **`matmul_v3`** | 🥇 **#1** (`651.4 μs`) | 🥈 **#2** (`215.0 μs`, 差 0.37%) | 🥇 **#1** (`2,252.7 μs`) | #7 (`98.5 μs`) |
 | **`vectoradd_v3`** | 🥇 **#1** (`895.3 μs`) | 🥈 **#2** (`529.8 μs`, 差 0.06%) | 🥈 **#2** (`6,534.1 μs`) | #12 (`234.5 μs`) |
-| **`conv2d_v3`** | 🥇 **#1** (`2,040.6 μs`, 领先 863 μs) | 🥈 **#2** (`15,634 μs`) | #4 (`131.7 ms`) | #6 (`13,445 μs`) |
+| **`conv2d_v3`** | 🥇 **#1** (`2,040.6 μs`, 领先 863 μs) | 🥈 **#2** (`15,596.7 μs`) | 🥈 **#2** (`75.37 ms`, 单日砍 42.8%) | #7 (`12,834.9 μs`) |
 | **`vectorsum_v3`** | #4 (`135.1 μs`) | 🥉 **#3** (`81.21 μs`, 差 0.86%) | 🥇 **#1** (`856.1 μs`) | #12 (`41.02 μs`) |
 | **`grayscale_v3`** | 🥈 **#2** (`2,369.3 μs`, 差 0.42%) | 🥈 **#2** (`1,379.9 μs`, 差 0.02%) | 🥈 **#2** (`16,495 μs`) | #8 (`596.1 μs`, 差 1.36%) |
-| **单卡汇总** | **6 第一 / 7 前二** | **3 第一 / 7 前二 / 8 全前三** | **4 第一 / 7 前二** | **1 前三 / 6 前八 / 8 全上榜** |
+| **单卡汇总** | **6 第一 / 7 前二** | **1 第一 / 7 前二 / 8 全前三** | **4 第一 / 7 前二 / 8 全前三** | **8 全上榜（盲打持续攻坚中）** |
 
-> **32 榜总计**：**13 个全球第一** + **8 个全球第二** + **2 个全球第三** = **21 / 32 全球前二（65.6%）**、**23 / 32 全球前三（71.9%）**；在 A100 / H100 / L4 三代架构的 24 榜中拿下 **21 / 24 全球前二**；其中 **H100 8 / 8 全员全球前三**，未登顶的 5 榜中有 4 榜咬在 **1 微秒以内**贴脸第一（`grayscale` `+0.235 μs`、`vectoradd` `+0.315 μs`、`vectorsum` `+0.695 μs`、`matmul` `+0.792 μs`）。
+> **32 榜总计**：**实时 11 个全球第一（峰值 15 个）** + **10 个全球第二** + **2 个全球第三** = **21 / 32 全球前二（65.6%）**、**23 / 32 全球前三（71.9%）**；在 A100 / H100 / L4 三代架构的 24 榜中拿下 **21 / 24 全球前二（87.5%）**、**23 / 24 全球前三（95.8%）**，且 **H100 与 L4 双卡 16 / 16 全员全球前三**；H100 未登顶的 7 榜中有 6 榜贴脸第一（其中 4 榜咬在 **1 微秒以内**：`grayscale` `+0.235 μs`、`vectoradd` `+0.315 μs`、`vectorsum` `+0.695 μs`、`matmul` `+0.792 μs`）。
 
-*(注：当前仍在持续冲刺剩余未登顶分榜，早期基线与公开版内核保留在 [`submissions/`](submissions/)；最新一轮冲榜中的未定稿实验核暂未公开，待本轮冲刺收官后统一整理开源。)*
+*(注：当前仍在持续从第一性原理重写核心架构冲刺剩余未登顶分榜；公开版早期基线保留在 [`submissions/`](submissions/)，完整硅片硬件规律总结见 [`docs/EPIPHANIES.md`](docs/EPIPHANIES.md)；本轮冲榜中的未结赛实验核暂不公开，待收官后统一整理开源。)*
 
 ---
 
