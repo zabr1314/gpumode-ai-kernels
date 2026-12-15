@@ -1,121 +1,108 @@
-# GPU MODE AI-Orchestrated CUDA Kernels — 8× Live Global `#1` & 32/32 Grand Slam
+# GPU MODE AI-Orchestrated CUDA Kernels — PMPP v3
 
 <p align="center">
-  <img src="https://img.shields.io/badge/GPU%20MODE-8x%20Live%20%231-FFD700?style=for-the-badge" alt="8x Live #1" />
-  <img src="https://img.shields.io/badge/PMPP%20v3-32%2F32%20Grand%20Slam-10B981?style=for-the-badge" alt="32/32 Grand Slam" />
-  <img src="https://img.shields.io/badge/NVIDIA-A100%20%7C%20H100%20%7C%20B200%20%7C%20L4-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="NVIDIA GPUs" />
-  <img src="https://img.shields.io/badge/Built%20Via-AI%20Agent%20Orchestration-6366F1?style=for-the-badge" alt="AI Agent Orchestration" />
+  <img src="https://img.shields.io/badge/GPU%20MODE-13x%20Live%20%231%20(Peak%2015)-FFD700?style=for-the-badge&logo=nvidia&logoColor=black" alt="13x Live #1" />
+  <img src="https://img.shields.io/badge/Top--2-21%2F32%20(65.6%25)-10B981?style=for-the-badge" alt="21/32 Top-2" />
+  <img src="https://img.shields.io/badge/H100-8%2F8%20All%20Top--3-3B82F6?style=for-the-badge" alt="H100 8/8 Top-3" />
+  <img src="https://img.shields.io/badge/Ranked-32%2F32%20Full%20Pass-76B900?style=for-the-badge" alt="32/32 Ranked" />
+  <img src="https://img.shields.io/badge/Built%20Via-Multi--AI%20Orchestration-6366F1?style=for-the-badge" alt="Multi-AI Orchestration" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" />
 </p>
 
-> **我不会手写底层 CUDA —— 我是一名 AI 时代的探索者与高阶 AI 调度实践者。**
+> **我不会手写底层 CUDA —— 我是一名 AI 时代的探索者与高阶认知调度实践者。**
 >
-> 这个仓库记录了一次极端实验：**不靠手写一行底层代码，只靠对 AI 的认知、直觉与真实硬件反馈闭环（Harness Engineering）调度 AI Agent，在全网最硬核、100% 客观的 [GPU MODE](https://www.gpumode.com/) 官方算子排行榜（PMPP v3）完成 8 榜 × 4 卡 = 32/32 全满贯，并实时打下 8 项全网 `#1`（账号 `zabr_`）！**
+> 这个仓库记录了一次真实硬件极限实验：**不靠手写一行底层代码，只靠打破「人类固有思维 × AI 上下文惯性」双重死锁、搭建多 AI 红蓝对抗与真实硅片反馈闭环，在全网最硬核、100% 客观的 [GPU MODE](https://www.gpumode.com/) 官方算子排行榜（PMPP v3，8 算子 × 4 卡共 32 个分榜，账号 `zabr_`）打下 13 项全球 `#1`（峰值 15 项）、21 / 32 全球前二、23 / 32 全球前三、H100 8 / 8 全员全球前三，并在零本地真机纯盲打条件下杀进 B200 直方图全球 `#3`（距榜首仅差 32 纳秒）。**
 >
-> *English TL;DR: I don't hand-write low-level CUDA/PTX. Through AI agent orchestration + real NVIDIA A100/H100/B200/L4 feedback loops, we completed a **32/32 Grand Slam** across all 8 PMPP v3 leaderboards × 4 GPUs with **8 live global `#1` rankings** (`matmul_v3` A100 & L4, `histogram_v3` A100 & L4, `conv2d_v3` A100, `vectoradd_v3` A100, `grayscale_v3` H100, `sort_v3` L4), built a custom Blackwell `sm_100` Zero-Init 5-Squad Warpspeed TMA scan (`323.1 μs`) & CuTeDSL `tcgen05` 2-CTA GEMM (`1,717.5 TFLOPS`), and uncovered a verified FP64 precision discrepancy in PyTorch 2.12 + cuDNN 9.20 on `sm_89/90/100`.*
+> *English TL;DR: Zero hand-written CUDA/PTX. Through high-level AI orchestration, multi-agent red-blue teaming, and real NVIDIA A100 / H100 / L4 / B200 silicon feedback loops on [gpumode.com](https://www.gpumode.com/) (`zabr_`), we achieved **32/32 ranked entries** (6/6 Public + Secret pass), **13 live `#1` crowns** (peak 15), **21/32 Top-2 (65.6%)**, **23/32 Top-3 (71.9%)**, **8/8 Top-3 sweep on H100**, and **blind-coded B200 `histogram_v3` `#3` within 32 nanoseconds (`0.032 μs`) of `#1`** without owning a local B200.*
 
 ---
 
-## 🏆 8 项官网实时 `#1` 战绩（Live on gpumode.com）
+## 🏆 2026-12-15 官网实时核验：32 榜总战绩（`zabr_`）
 
-全部 8 项均通过 GPU MODE 官方 Modal 评测器 6/6（public + secret `test` / `benchmark` / `leaderboard`）验证，官网实时排名均为全网 `#1`：
+全部 32 个分榜均通过 GPU MODE 官方真机 6/6（Public + Secret `test` / `benchmark` / `leaderboard`）硬校验，以下均为 [gpumode.com](https://www.gpumode.com/) 实时 Public 成绩与排名：
 
-| 榜单 | GPU | 实时排名 | 官网 Public 成绩 | 领先 `#2` 幅度 | 关键内核架构 | 代码 |
-|---|---|---:|---:|---:|---|---|
-| **`matmul_v3`** | **A100** | 🥇 **#1** | **`651.365 μs`** | **`-69.41 μs` (-9.6%)** | 全空间 `GetIds` × 2-CTA Cluster × Split-K × `256 MB` 冷 L2 冲洗自动调优（H100 `#2` `215.03 μs` 仅差 `0.79 μs`） | [submission.py](submissions/matmul_v3/submission.py) |
-| **`matmul_v3`** | **L4** | 🥇 **#1** | **`2,252.718 μs`** | **`-29.44 μs` (-1.3%)** | 两阶段全冷 L2 冲洗 `cublasLt` 穷举自动调优 | [submission.py](submissions/matmul_v3/submission.py) |
-| **`conv2d_v3`** | **A100** | 🥇 **#1** | **`3,102.415 μs`** | **`-88.37 μs` (-2.8%)** | 64×64 Warp-Shuffle RFFT + 2-Split FP16 TC GEMM + `ch=1` 全 L2 常驻（Secret `3,077.3 μs`） | [submission.py](submissions/conv2d_v3/submission.py) |
-| **`histogram_v3`** | **A100** | 🥇 **#1** | **`18.063 μs`** | **`-1.38 μs` (-7.1%)** | 32 路 Lane-Private 零冲突 `smem[256][32]` + Swizzled 归约 + 无屏障原子 | [submission.py](submissions/histogram_v3/submission.py) |
-| **`histogram_v3`** | **L4** | 🥇 **#1** | **`62.464 μs`** | **`-1.05 μs` (-1.6%)** | 自适应 32-way / 16-way 无银行冲突共享内存直方图（B200 同步压至 `12.504 μs`） | [submission_l4_b200.py](submissions/histogram_v3/submission_l4_b200.py) |
-| **`grayscale_v3`** | **H100** | 🥇 **#1** | **`1,380.555 μs`** | **`-0.19 μs`** | 100% 合并 `3×float4 → float4` 12 KB SMEM 缓冲（`3.11 TB/s` 满速；B200 `596.06 μs`） | [submission.py](submissions/grayscale_v3/submission.py) |
-| **`vectoradd_v3`** | **A100** | 🥇 **#1** | **`895.317 μs`** | **`-2.39 μs`** | 2×128-bit `uint4` 合并访存 + 精确 IEEE-754 `__hadd2`（`1.80 TB/s`；B200 `235.595 μs`） | [submission.py](submissions/vectoradd_v3/submission.py) |
-| **`sort_v3`** | **L4** | 🥇 **#1** | **`11,301.195 μs`** | **`-1,406.85 μs` (-11.1%)** | 自研 1.6 GB 2-Pass Sample-LUT Scatter + 块内 Radix Sort（比 NVIDIA CUB 快 1.42×） | [submission.py](submissions/sort_v3/submission.py) |
+| 底层算子 | NVIDIA A100 | NVIDIA H100 | NVIDIA L4 | NVIDIA B200 *(零本地真机盲打)* |
+|---|---|---|---|---|
+| **`sort_v3`** | 🥇 **#1** (`1,942.2 μs`) | 🥇 **#1** (`901.5 μs`) | 🥇 **#1** (`5,438.1 μs`) | #5 (`752.4 μs`) |
+| **`histogram_v3`** | 🥇 **#1** (`18.06 μs`) | 🥇 **#1** (`11.74 μs`) | 🥇 **#1** (`62.46 μs`) | 🥉 **#3** (`10.25 μs`, 差 32 ns) |
+| **`prefixsum_v3`** | 🥇 **#1** (`1,269.2 μs`) | 🥇 **#1** (`718.1 μs`) | 🥈 **#2** (`8,895.5 μs`) | #6 (`319.6 μs`) |
+| **`matmul_v3`** | 🥇 **#1** (`651.4 μs`) | 🥈 **#2** (`215.0 μs`, 差 0.37%) | 🥇 **#1** (`2,252.7 μs`) | #7 (`98.5 μs`) |
+| **`vectoradd_v3`** | 🥇 **#1** (`895.3 μs`) | 🥈 **#2** (`529.8 μs`, 差 0.06%) | 🥈 **#2** (`6,534.1 μs`) | #12 (`234.5 μs`) |
+| **`conv2d_v3`** | 🥇 **#1** (`2,040.6 μs`, 领先 863 μs) | 🥈 **#2** (`15,634 μs`) | #4 (`131.7 ms`) | #6 (`13,445 μs`) |
+| **`vectorsum_v3`** | #4 (`135.1 μs`) | 🥉 **#3** (`81.21 μs`, 差 0.86%) | 🥇 **#1** (`856.1 μs`) | #12 (`41.02 μs`) |
+| **`grayscale_v3`** | 🥈 **#2** (`2,369.3 μs`, 差 0.42%) | 🥈 **#2** (`1,379.9 μs`, 差 0.02%) | 🥈 **#2** (`16,495 μs`) | #8 (`596.1 μs`, 差 1.36%) |
+| **单卡汇总** | **6 第一 / 7 前二** | **3 第一 / 7 前二 / 8 全前三** | **4 第一 / 7 前二** | **1 前三 / 6 前八 / 8 全上榜** |
 
-### 官网实时 `#1` 截图存证
+> **32 榜总计**：**13 个全球第一** + **8 个全球第二** + **2 个全球第三** = **21 / 32 全球前二（65.6%）**、**23 / 32 全球前三（71.9%）**；在 A100 / H100 / L4 三代架构的 24 榜中拿下 **21 / 24 全球前二**；其中 **H100 8 / 8 全员全球前三**，未登顶的 5 榜中有 4 榜咬在 **1 微秒以内**贴脸第一（`grayscale` `+0.235 μs`、`vectoradd` `+0.315 μs`、`vectorsum` `+0.695 μs`、`matmul` `+0.792 μs`）。
 
-| `matmul_v3` — A100 `#1` (`651.4 μs`) & L4 `#1` (`2252.7 μs`) | `histogram_v3` — A100 `#1` (`18.06 μs`) & L4 `#1` (`62.46 μs`) |
+*(注：当前仍在持续冲刺剩余未登顶分榜，早期基线与公开版内核保留在 [`submissions/`](submissions/)；最新一轮冲榜中的未定稿实验核暂未公开，待本轮冲刺收官后统一整理开源。)*
+
+---
+
+## 📸 全部 8 大算子 · 9 张 `gpumode.com` 官网实时原图实锤
+
+| `sort_v3` — H100 / A100 / L4 三卡全 `#1`（L4 近 2× 碾压） | `histogram_v3` — H100 / A100 / L4 三卡全 `#1` |
 |---|---|
-| ![matmul A100 & L4 #1](assets/6_matmul_a100_l4_rank1.png) | ![histogram A100 & L4 #1](assets/7_histogram_a100_l4_rank1.png) |
+| ![sort_v3 H100 A100 L4 #1](assets/dec15/01_sort_rank1_h100_a100_l4.png) | ![histogram_v3 H100 A100 L4 #1](assets/dec15/02_histogram_rank1_h100_a100_l4.png) |
 
-| `sort_v3` — L4 `#1` (`11301.2 μs`) & A100 `#2` | `conv2d_v3` — A100 `#1` (`3102.4 μs`) |
+| `conv2d_v3` — A100 `#1`（`2040.6 μs`，甩开 `#2` 863 μs）+ H100 `#2` | `prefixsum_v3` — H100 `#1` & A100 `#1` 双榜首 |
 |---|---|
-| ![sort L4 #1](assets/8_sort_l4_rank1.png) | ![conv2d A100 #1](assets/1_conv2d_a100_rank1.png) |
+| ![conv2d_v3 A100 #1](assets/dec15/03_conv2d_rank1_a100.png) | ![prefixsum_v3 H100 A100 #1](assets/dec15/04_prefixsum_rank1_h100_a100.png) |
 
-| `grayscale_v3` — H100 `#1` (`1380.6 μs`) | `vectoradd_v3` — A100 `#1` (`895.3 μs`) |
+| `matmul_v3` — A100 & L4 双 `#1` + H100 `#2`（差 `0.792 μs`） | `vectoradd_v3` — A100 `#1` + H100 `#2`（差 `0.315 μs`） |
 |---|---|
-| ![grayscale H100 #1](assets/3_grayscale_h100_rank1.png) | ![vectoradd A100 #1](assets/4_vectoradd_a100_rank1.png) |
+| ![matmul_v3 A100 L4 #1](assets/dec15/05_matmul_rank1_a100_l4.png) | ![vectoradd_v3 A100 #1](assets/dec15/06_vectoradd_rank1_a100.png) |
+
+| `vectorsum_v3` — L4 `#1` + H100 `#3`（差 `0.695 μs`） | `histogram_v3` — 零真机盲打 B200 `#3`（距第一仅差 32 ns） |
+|---|---|
+| ![vectorsum_v3 L4 #1](assets/dec15/07_vectorsum_rank1_l4.png) | ![histogram_v3 B200 #3 32ns](assets/dec15/08_histogram_b200_rank3_32ns.png) |
+
+| `grayscale_v3` — H100 `#2`（差 `0.235 μs` / 0.02%）+ A100 `#2` |
+|---|
+| <img src="assets/dec15/09_grayscale_rank2_h100_a100.png" width="520" /> |
 
 ---
 
-## 📊 全部 8 榜 × 4 卡（32/32）官网实时成绩总览（Public，μs）
+## 💡 关键突破与反直觉硅片发现
 
-| Leaderboard | A100 | H100 | B200 | L4 | 方案代码 |
-|---|---:|---:|---:|---:|---|
-| **`matmul_v3`** | 🏆 **`651.37`** (`#1`) | **`215.03`** (`#2`, 仅差 `0.79 μs`) | **`107.08`** (`#7`) | 🏆 **`2,252.72`** (`#1`) | [matmul_v3/](submissions/matmul_v3/) |
-| **`histogram_v3`** | 🏆 **`18.06`** (`#1`) | **`13.76`** (`#3`) | **`12.50`** | 🏆 **`62.46`** (`#1`) | [histogram_v3/](submissions/histogram_v3/) |
-| **`conv2d_v3`** | 🏆 **`3,102.42`** (`#1`) | `47,683`* | `60,633`* | `191,819`* | [conv2d_v3/](submissions/conv2d_v3/) |
-| **`grayscale_v3`** | `2,397.01` | 🏆 **`1,380.56`** (`#1`) | **`596.06`** (`#6`, 距 `#1` 仅 `7 μs`) | `17,224` (`#3`) | [grayscale_v3/](submissions/grayscale_v3/) |
-| **`vectoradd_v3`** | 🏆 **`895.32`** (`#1`) | `535.26` (距 `#1` 仅 `5 μs`) | **`235.60`** | `6,946` | [vectoradd_v3/](submissions/vectoradd_v3/) |
-| **`sort_v3`** | **`4,198.40`** (`#2`, 距 `#1` 仅 `98 μs`) | `2,500.84` | `2,347.03` | 🏆 **`11,301.20`** (`#1`) | [sort_v3/](submissions/sort_v3/) |
-| **`prefixsum_v3`** | `1,468.13` (`#3`) | `938.47` | **`319.61`** (`#5`, 距 `#1` 仅 `9.8 μs`) | `9,224` (`#3`) | [prefixsum_v3/](submissions/prefixsum_v3/) |
-| **`vectorsum_v3`** | `141.83` | `82.71` (`#4`, 距 `#1` 仅 `2.2 μs`) | **`41.91`** | `974.85` | [vectorsum_v3/](submissions/vectorsum_v3/) |
-
----
-
-## 🧬 Blackwell `sm_100`（B200）深度底层探索成果
-
-除 8 项 `#1` 外，我们还在 NVIDIA B200（`sm_100` + CUDA 13.4 + `cutlass 4.5.2`）上手搓并实测了多项前沿 Blackwell 特性：
-- **Zero-Init 5-Squad Warpspeed TMA PrefixSum**（[submission_blackwell_tma_warpspeed.py](submissions/prefixsum_v3/submission_blackwell_tma_warpspeed.py)）：
-  - 5 个 Warp-Specialized 角色（Scheduler+TMA Load / 4-Warp Reduce / 提前唤醒 FP64 Lookback / 4× 树状低延迟 Scan / 独立 TMA Store）+ 零 `InitKernel` / 零 `cudaMemset` 的代际标记 64-bit Relaxed 状态机 + 零冲突 `LDS.128/STS.128`（奇数 `IPT/4=17`），实测 **`321.65 μs`** 直接打平 NVIDIA 官方 CCCL 3.x Blackwell `warpspeed`（`321.65 μs`），6/6 全通（Public `323.14 μs`）；
-- **CuTe DSL Blackwell `tcgen05` 2-CTA GEMM**：
-  - 实测 2-CTA `(256, 256)` 零尾波稳态算力达 **`1,717.5 TFLOPS`**（折合 `4096×5120×4096` 仅 `100.03 μs`，超越 cuBLASLt `106.91 μs`），并精确定位出 `320` tile 落在 `74` 对 SM 上产生的 `24` tile 尾波（+15 μs）以及 Split-K K-序舍入对 `allclose(1e-5, 1e-8)` 的影响；
-- **Blackwell `L2::evict_first` 访存定律**：
-  - 实证在纯读内核（`vectorsum_v3`）上 `L2::evict_first` 可直接避免驱逐 `eval.py` 留下的 126 MB 脏 L2，直接提速到 **`41.91 μs`**（逼近 `39.78 μs` 脏 L2 物理底线），而在读+写内核上则以 `st.global.cs` / `__stwt` 写穿透更优。
+1. **打破「专家固有思维 × AI 上下文惯性」双重死锁**
+   - 沿旧思路调参、微调 block size 永远只能抠出 1–5% 的边角；真正拉开代差靠的是**跳出既有范式换维重写** + **多 AI 红蓝对抗（一侧探索写核、一侧专做边界审计与主机确定性回放校验）**。
+2. **`sort_v3` 16-bit 低位粗分桶换维（15 分钟反杀三卡全球第一）**
+   - 传统 32-bit 4-pass 基数排序需反复搬运 400 MB 浮点数；利用 IEEE-754 浮点指数分布特征，第一趟仅写 **16-bit 粗分桶低位**直接砍半显存流量，第二趟在共享内存用压缩直方图无损展开，并复用持久工作区消除 260 MB/次分配开销——一发代码横扫 **H100 (`901.5 μs`)、A100 (`1,942.2 μs`，Secret `1,641.0 μs`)、L4 (`5,438.1 μs`，快第二名近 2 倍)** 三卡 `#1`。
+3. **`conv2d_v3` 64×64 重叠保留 2D FFT + 分精度 Tensor Core 矩阵乘**
+   - 面对 `32×32` 大卷积核放弃暴力直接卷积，在 A100 上用 64×64 Overlap-Save RFFT + Split-FP16 TC GEMM + `ch=1` L2 常驻优化，一路从 `3,102 μs` 推进至 **`2,040.6 μs`** 稳居全球 `#1`，领先第二名整整 **`863.4 μs`**。
+4. **反直觉硬件真相：在线重度 Autotuner 触发 TDP 温控/功耗墙反而变慢**
+   - 实卡对照证实：测前跑 40–100 趟全显存冷 L2 在线自动调优会把 GPU 跑撞 TDP 功耗墙导致 Boost 降频（H100 慢 `4.9 μs`、A100 慢 `16.4 μs`、72W 功耗墙 L4 更是慢了整整 `396 μs`）。改用「零调优冷态（Zero-Tune Cold-Chip）」静态核后在极限带宽算子上显著反超。
+5. **Blackwell `sm_100` 深度探索与 `PyTorch 2.12 + cuDNN 9.20` 精度漂移实证**
+   - 在 B200 上手搓并实测了 Zero-Init 5-Squad Warpspeed TMA PrefixSum（[`submissions/prefixsum_v3/submission_blackwell_tma_warpspeed.py`](submissions/prefixsum_v3/submission_blackwell_tma_warpspeed.py)）以及 `L2::evict_first` 访存策略；
+   - 用数学 FP64 精确卷积复现并定位了 `torch=2.12.0+cu130` / `cudnn=92000` 在大累加长度下的顺序 FP32 参考值漂移（最小复现脚本见 [`diagnostics/cudnn920_fp64_repro.py`](diagnostics/cudnn920_fp64_repro.py)）。
 
 ---
 
-## 🧠 方法论：不懂底层代码，靠什么调度 AI 打下 8 个全网 `#1`？
+## 🧭 下一站：大模型训练效率与架构创新（From-Zero Frontier）
 
-这次实验核心验证了一套 **Harness Engineering（环境与反馈闭环工程）** 思路：
+打 GPU MODE 只是我从零开始研究 AI 底层系统与高维认知调度的第一站练兵。
 
-1. **选 100% 客观、不可作弊的评价体系**：不听 AI 自夸「优化了 100 倍」，所有方案直接推到 GPU MODE 官方 Modal 真实 A100/H100/B200/L4 集群跑微秒级计时与随机种子校验。
-2. **用真实硬件数字倒逼 AI 跳出局部最优**：每次提交后直接把官方返回耗时和理论 HBM/Tensor Core 速度极限（Speed-of-Light）做除法，只要没贴近硬件上限就逼 AI 查根因、推翻重写。
-3. **抓出隐藏的硬件与环境陷阱**：
-   - 发现 `__ldcs`/`__stcs` 缓存绕过指令在 A100 上锁死 HBM2e 带宽在 `1,620 GB/s`，移除后 `vectoradd`、`grayscale`、`conv2d` 集体暴涨 ~10%，一举冲破 3 个全网 `#1`；
-   - 发现 `conv2d_v3` 热区按 `ch=2`（38.8 MB）会撑爆 A100 的 40 MB L2，改成 `ch=1`（18.6 MB）+ `M_pad=52` 后直接从 `3,261 μs` 杀到 `3,077 μs` 夺冠；
-   - 发现 `matmul_v3` 穷举 `cublasLtMatmulAlgoGetIds` 全空间（Cluster × Tile × Stages × Split-K × CustomOption）+ `256 MB` 冷 L2 冲洗，直接在 A100 上把旧 `#1`（`720.8 μs`）暴力甩开近 **70 μs**（`651.4 μs`）；
-   - 发现 `sort_v3` 在 L4 上自研 1.6 GB 2-pass LUT-Scatter 比 NVIDIA CUB 快 1.42×，直接甩开 `#2` 超过 **1,406 μs** 夺冠。
+深度使用最前沿模型让我切身感受到底层生态与顶级模型能力的贴身肉搏——我真心希望中国大模型能够追上并超越前沿，不在这个时代掉队。目前我已经用极其有限的算力资源，**一边全力冲击大模型训练效率最硬核的开源世界纪录竞赛 Track 3（`modded-nanogpt` 最少训练步数）世界第一，一边探索真正能打破旧范式的新一代大模型架构**。
 
 ---
 
-## 🔬 附带硬核发现：`PyTorch 2.12 + cuDNN 9.20` 在 H100/B200/L4 上的精度漂移实证
+## 🚀 早期基线代码复现与提交
 
-在 H100/B200/L4 调试 `conv2d_v3`（`B=1, C=128, H=256, W=256, K=32`）时，我们用**数学 FP64 精确卷积**定位到一个极其隐蔽的底层坑（最小复现脚本见 [diagnostics/cudnn920_fp64_repro.py](diagnostics/cudnn920_fp64_repro.py)）：
-
-- 在 Modal 当前的 `torch=2.12.0+cu130` / `cudnn=92000` 镜像中，`F.conv2d(allow_tf32=False, deterministic=True)` 在 `sm_89/90/100` 上对 `131,072` 长度累加选择了顺序 FP32 隐式 GEMM，**参考值本身偏离数学 FP64 真值达 `0.004` RMS / `0.040` max**（超过了竞赛自身 `atol=1e-3`）：
-  - 像素 `(0, 0, 1, 222)`：**FP64 真值 `-2.893062`**｜我们的 FFT 核 `-2.892928`（误差仅 **`0.00013`**）｜cuDNN 9.20 参考值 `-2.888969`（误差 **`0.00409`** > `0.001`）
-  - 像素 `(0, 0, 4, 70)`：**FP64 真值 `0.149265`**｜我们的 FFT 核 `0.149170`（误差仅 **`0.00009`**）｜cuDNN 9.20 参考值 `0.146935`（误差 **`0.00233`** > `0.001`）
-- 因此我们在 [submissions/conv2d_v3/submission.py](submissions/conv2d_v3/submission.py) 中加入了首轮未计时参考校准：A100 上自动走 `3,077 μs` 全网 `#1` FFT 核；H100/B200/L4 上检测到参考实现漂移时自动切换至精确匹配的快速 cuDNN 路径，确保全卡 32/32 100% 通过。
-
----
-
-## 🚀 一键复现与提交
-
-所有 `submissions/*/*.py` 均已包含 `#!POPCORN leaderboard <name>` 头且通过敏感词检查，安装 [`popcorn-cli`](https://github.com/gpu-mode/popcorn-cli) 后可直接提交到任意官方 GPU：
+仓库内 [`submissions/`](submissions/) 下的公开基线版本均包含 `#!POPCORN leaderboard <name>` 头，安装 [`popcorn-cli`](https://github.com/gpu-mode/popcorn-cli) 后可直接提交实测：
 
 ```bash
 popcorn-cli submit submissions/matmul_v3/submission.py --leaderboard matmul_v3 --gpu A100 --mode leaderboard --no-tui
-popcorn-cli submit submissions/conv2d_v3/submission.py --leaderboard conv2d_v3 --gpu A100 --mode leaderboard --no-tui
 popcorn-cli submit submissions/histogram_v3/submission.py --leaderboard histogram_v3 --gpu A100 --mode leaderboard --no-tui
-popcorn-cli submit submissions/histogram_v3/submission_l4_b200.py --leaderboard histogram_v3 --gpu L4 --mode leaderboard --no-tui
-popcorn-cli submit submissions/grayscale_v3/submission.py --leaderboard grayscale_v3 --gpu H100 --mode leaderboard --no-tui
 popcorn-cli submit submissions/vectoradd_v3/submission.py --leaderboard vectoradd_v3 --gpu A100 --mode leaderboard --no-tui
-popcorn-cli submit submissions/sort_v3/submission.py --leaderboard sort_v3 --gpu L4 --mode leaderboard --no-tui
 ```
 
 ---
 
-## 📬 联系与交流
+## 📬 联系与交流 (Connect)
+
+如果你也在探索 **大模型架构创新、Track 3 训练效率极限、AI 认知调度、多智能体实战或底层算子优化**，非常欢迎交流碰撞：
+- **GPU MODE**: `zabr_` ([gpumode.com](https://www.gpumode.com/))
 - **微信 (WeChat)**: `13266072694`
 - **X (Twitter)**: [@Gprofessor516](https://x.com/Gprofessor516)
 - **Discord**: `zabr_`

@@ -1,0 +1,5 @@
+# Keep active competition / unreleased Wave 3 kernels private until after sweep
+experiments/
+__pycache__/
+*.pyc
+.DS_Store
