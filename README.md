@@ -1,9 +1,9 @@
 # GPU MODE AI-Orchestrated CUDA Kernels — PMPP v3
 
 <p align="center">
-  <img src="https://img.shields.io/badge/GPU%20MODE-Peak%2016x%20%231%20(14x%20Live)-FFD700?style=for-the-badge&logo=nvidia&logoColor=black" alt="Peak 16x #1 (14x Live)" />
-  <img src="https://img.shields.io/badge/Top--2-23%2F32%20(71.9%25)-10B981?style=for-the-badge" alt="23/32 Top-2" />
-  <img src="https://img.shields.io/badge/Non--B200-23%2F24%20Top--2%20%7C%2024%2F24%20Top--3-3B82F6?style=for-the-badge" alt="Non-B200 23/24 Top-2, 24/24 Top-3" />
+  <img src="https://img.shields.io/badge/GPU%20MODE-Peak%2016x%20%231%20(11x%20Live)-FFD700?style=for-the-badge&logo=nvidia&logoColor=black" alt="Peak 16x #1 (11x Live)" />
+  <img src="https://img.shields.io/badge/Top--2-17%2F32%20(53.1%25)-10B981?style=for-the-badge" alt="17/32 Top-2" />
+  <img src="https://img.shields.io/badge/Non--B200-22%2F24%20Top--3%20%7C%20H100%20Conv2D%20%231-3B82F6?style=for-the-badge" alt="Non-B200 22/24 Top-3" />
   <img src="https://img.shields.io/badge/Ranked-32%2F32%20Full%20Pass-76B900?style=for-the-badge" alt="32/32 Ranked" />
   <img src="https://img.shields.io/badge/Built%20Via-Multi--AI%20Orchestration-6366F1?style=for-the-badge" alt="Multi-AI Orchestration" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" />
@@ -11,35 +11,47 @@
 
 > **我不会手写底层 CUDA —— 我是一名 AI 时代的探索者与高阶认知调度实践者。**
 >
-> 这个仓库记录了一次真实硬件极限实验：**不靠手写一行底层代码，只靠打破「人类固有思维 × AI 上下文惯性」双重死锁、搭建多 AI 红蓝对抗与真实硅片反馈闭环，在全网最硬核、100% 客观的 [GPU MODE](https://www.gpumode.com/) 官方算子排行榜（PMPP v3，8 算子 × 4 卡共 32 个分榜，账号 `zabr_`）达成峰值 16 项全球 `#1`（50.0%，实时 14 项）、23 / 32 全球前二（71.9%）、A100 / H100 / L4 三卡 23 / 24 全球前二（95.8%）与 24 / 24 100% 全球前三，其中 A100 / H100 / L4 `conv2d_v3`、`histogram_v3`、`sort_v3` 三项全部包揽三卡大满贯 `#1`！**
+> 这个仓库记录了一次真实硬件极限实验：**不靠手写一行底层代码，只靠打破「人类固有思维 × AI 上下文惯性」双重死锁、搭建多 AI 红蓝对抗与真实硅片反馈闭环，在全网最硬核、100% 客观的 [GPU MODE](https://www.gpumode.com/) 官方算子排行榜（PMPP v3，8 算子 × 4 卡共 32 个分榜，账号 `zabr_`）达成峰值 16 项全球 `#1`（50.0%，实时 11 项）、17 / 32 全球前二、22 / 24 非 B200 全球前三；最新 2026-12-19/20 战役中更凭原生 G8 + `1×4` 宽块 + `MATCH.ANY` 并行调度器将 H100 `conv2d_v3` 一刀暴砍 `-1.99 ms`（`-31.3%`）至 **`4,374.155 μs` 强夺 H100 世界第一**，并将 A100 `histogram_v3` 砸穿 **`15.811 μs` 全球第一**！**
 >
 > 📖 **深度技术复盘**：[**《GPU MODE 实战硬核顿悟录：四代 NVIDIA GPU 硅片铁律（A100 / H100 / L4 / B200）》**](docs/EPIPHANIES.md) —— 整理了数百次真实硅片对照实证的反直觉缓存/原子/功耗墙定律与方法论（零注水、纯干货）。
 >
-> *English TL;DR: Zero hand-written CUDA/PTX. Through high-level AI orchestration, multi-agent red-blue teaming, and real NVIDIA A100 / H100 / L4 / B200 silicon feedback loops on [gpumode.com](https://www.gpumode.com/) (`zabr_`), we achieved **32/32 ranked entries** (6/6 Public + Secret pass), **peak 16/32 `#1` crowns (14 live as of 2026-12-18 12:00 UTC)**, **23/32 Top-2 (71.9%)**, **23/24 Top-2 (95.8%) & 24/24 Top-3 (100%) across A100/H100/L4** (sweeping A100+H100+L4 `#1` on `conv2d_v3`, `histogram_v3`, and `sort_v3`), and **10 newly open-sourced Dec 18 champion & PB kernels under [`submissions/`](submissions/)**. Read our verified silicon lessons in [`docs/EPIPHANIES.md`](docs/EPIPHANIES.md).*
+> *English TL;DR: Zero hand-written CUDA/PTX. Through high-level AI orchestration, multi-agent red-blue teaming, and real NVIDIA A100 / H100 / L4 / B200 silicon feedback loops on [gpumode.com](https://www.gpumode.com/) (`zabr_`), we achieved **32/32 ranked entries** (6/6 Public + Secret pass), **peak 16/32 `#1` crowns (11 live as of 2026-12-20 07:27 UTC)**, **17/32 Top-2**, **22/24 Top-3 across A100/H100/L4**, including a **-31.3% (`-1.99 ms`) breakthrough to #1 on H100 `conv2d_v3` (`4,374.155 μs`)** and **#1 on A100 `histogram_v3` (`15.811 μs`)**. All newly verified champion & PB kernels are open-sourced under [`submissions/`](submissions/). Read our silicon findings in [`docs/EPIPHANIES.md`](docs/EPIPHANIES.md).*
 
 ---
 
-## 🏆 2026-12-18 官网实时核验：32 榜总战绩（`zabr_`）
+## 🏆 2026-12-20 官网实时核验：32 榜总战绩（`zabr_`）
 
-> 核验时间：`2026-12-18 12:00 UTC`（`20:00 BJT` / `04:00 PST`）。全部 32 个分榜均通过 GPU MODE 官方真机 6/6（Public + Secret `test` / `benchmark` / `leaderboard`）硬校验，以下均为 [gpumode.com](https://www.gpumode.com/) 实时 Public 成绩与排名：
+> 核验时间：`2026-12-20 07:27 UTC`（`15:27 BJT` / `23:27 PST`）。全部 32 个分榜均通过 GPU MODE 官方真机 6/6（Public + Secret `test` / `benchmark` / `leaderboard`）硬校验，以下均为 [gpumode.com](https://www.gpumode.com/) 实时 Public 成绩与排名：
 
 | 底层算子 | NVIDIA A100 | NVIDIA H100 | NVIDIA L4 | NVIDIA B200 *(零本地真机盲打)* |
 |---|---|---|---|---|
-| **`conv2d_v3`** | 🥇 **#1** (`1,614.507 μs`, **领先 241.8 μs**) | 🥇 **#1** (`6,363.944 μs`, **领先 674.4 μs**) | 🥇 **#1** (`50,234.031 μs`, **领先 2.21 ms**) | #9 (`12,834.867 μs`) |
-| **`sort_v3`** | 🥇 **#1** (`1,530.583 μs`, **领先 383.2 μs**) | 🥇 **#1** (`825.582 μs`, **领先 25.2 μs**) | 🥇 **#1** (`5,351.424 μs`, **领先 21.1 μs**) | #4 (`619.443 μs`) |
-| **`histogram_v3`** | 🥇 **#1** (`18.063 μs`, **领先 1.38 μs**) | 🥇 **#1** (`11.737 μs`, **领先 0.40 μs**) | 🥇 **#1** (`62.464 μs`, **领先 1.05 μs**) | #4 (`10.235 μs`) |
-| **`prefixsum_v3`** | 🥇 **#1** (`1,269.187 μs`, **领先 60.8 μs**) | 🥈 **#2** (`716.981 μs`, 仅差 **0.59 μs**) | 🥇 **#1** (`8,408.747 μs`, **领先 194.6 μs**) | #6 (`319.613 μs`) |
-| **`vectoradd_v3`** | 🥇 **#1** (`894.293 μs`, **领先 0.43 μs**) | 🥉 **#3** (`529.568 μs`, 差 4.95 μs) | 🥇 **#1** (`6,258.688 μs`, **领先 41.5 μs**) | #9 (`232.218 μs`) |
-| **`vectorsum_v3`** | 🥈 **#2** (`129.618 μs`, Sec 仅差 **0.26 μs**) | 🥈 **#2** (`77.006 μs`, 差 2.05 μs) | 🥇 **#1** (`856.064 μs`, **领先 3.86 μs**) | #12 (`41.023 μs`) |
-| **`matmul_v3`** | 🥈 **#2** (`626.688 μs`, 差 15.1 μs) | 🥈 **#2** (`214.836 μs`, 仅差 **0.60 μs**) | 🥈 **#2** (`2,179.755 μs`, Sec 已 `2,118.3`) | #9 (`98.506 μs`) |
-| **`grayscale_v3`** | 🥈 **#2** (`2,369.280 μs`, 差 9.98 μs) | 🥈 **#2** (`1,378.496 μs`, 差 8.84 μs) | 🥈 **#2** (`16,222.549 μs`, 差 0.04%) | #8 (`596.064 μs`) |
-| **单卡汇总** | **5 第一 / 8 全前二** | **3 第一 / 7 前二 / 8 全前三** | **6 第一 / 8 全前二** | **8 全上榜（2 项 `#4`）** |
+| **`conv2d_v3`** | 🥈 **#2** (`1,614.507 μs`) | 🥇 **#1** (`4,374.155 μs`, **领先 109.1 μs**) | 🥇 **#1** (`50,234.031 μs`, **领先 2.21 ms**) | #9 (`12,834.867 μs`) |
+| **`sort_v3`** | 🥇 **#1** (`1,530.583 μs`, **领先 383.2 μs**) | 🥉 **#3** (`825.582 μs`) | 🥇 **#1** (`5,351.424 μs`, **领先 21.1 μs**) | #4 (`619.443 μs`) |
+| **`histogram_v3`** | 🥇 **#1** (`15.811 μs`, **领先 0.133 μs**) | 🥉 **#3** (`11.715 μs`) | 🥇 **#1** (`62.464 μs`, **领先 1.05 μs**) | #4 (`10.235 μs`) |
+| **`prefixsum_v3`** | 🥇 **#1** (`1,269.187 μs`, **领先 34.5 μs**) | 🥉 **#3** (`716.981 μs`) | 🥇 **#1** (`8,408.747 μs`, **领先 194.6 μs**) | #6 (`319.613 μs`) |
+| **`vectoradd_v3`** | 🥇 **#1** (`894.293 μs`, **领先 0.43 μs**) | 🥉 **#3** (`529.333 μs`, **新 PB**) | 🥇 **#1** (`6,258.688 μs`, **领先 41.5 μs**) | #10 (`232.218 μs`) |
+| **`vectorsum_v3`** | 🥈 **#2** (`129.229 μs`, **新 PB**) | 🥈 **#2** (`75.899 μs`, **新 PB**, 差 `0.94 μs`) | 🥇 **#1** (`856.064 μs`, **领先 3.86 μs**) | #13 (`41.023 μs`) |
+| **`matmul_v3`** | #4 (`626.688 μs`) | #5 (`214.836 μs`) | 🥈 **#2** (`2,179.755 μs`, Sec 已 `2,118.3`) | #9 (`98.506 μs`) |
+| **`grayscale_v3`** | 🥈 **#2** (`2,369.280 μs`, 差 `9.98 μs`) | 🥉 **#3** (`1,378.496 μs`) | 🥈 **#2** (`16,222.549 μs`, 差 `0.04%`) | #9 (`596.064 μs`) |
+| **单卡汇总** | **4 第一 / 7 前二** | **1 第一 / 2 前二 / 7 前三** | **6 第一 / 8 全前二** | **8 全上榜（2 项 `#4`）** |
 
-> **32 榜总计**：**峰值 16 / 32 全球第一（50.0%）**、**实时 14 个全球第一** + **9 个全球第二** = **23 / 32 全球前二（71.9%）**；在 A100 / H100 / L4 三代架构的 24 榜中达成 **23 / 24 全球前二（95.8%）**、**24 / 24 全球前三（100%）**，其中 **A100 与 L4 均实现 8/8 全部前二**，`conv2d_v3`、`sort_v3`、`histogram_v3` 三大最难算子横扫 A100 + H100 + L4 三卡全冠！
+> **32 榜总计**：**峰值 16 / 32 全球第一（50.0%）**、**实时 11 个全球第一** + **6 个全球第二** = **17 / 32 全球前二**、**22 / 32 全球前三**（A100 / H100 / L4 非 B200 24 榜中 **22 / 24 全球前三，91.7%**，其中 L4 实现 **8/8 全部前二**）。
 
 ---
 
-## 📦 2026-12-18 开源同步：4 个重磅 `#1` 冠军核 + 6 个关键新 PB 核
+## 📦 2026-12-19/20 开源同步：2 个重磅 `#1` 世界纪录核 + 3 个新 PB 核
+
+本轮战役（`86 / 100` 实测，保留 14 发余量不盲射）诞生 **2 个打穿世界纪录的 `#1` 冠军核** 与 **3 个显著提速的新 PB 核**，全部通过官方 6/6 Public + Secret 硬检并开源至 [`submissions/`](submissions/)：
+
+| 类别 | GPU / 榜单 | 成绩 (Public / Secret, μs) | 核心突破 | 源码文件 |
+|---|---|---|---|---|
+| 🥇 实时 `#1` | H100 `conv2d_v3` | **`4,374.155`** / **`4,424.309`** | 原生 `G8`（`8×16` 通道）+ `B_w=16` 单核融合权重 FFT + 预打包 `uint4` TC + `1×4` 宽空间块（`loc=0`）+ 32 线程 `MATCH.ANY` 并行无冲突调度器（`0.012 ms`，提速 `28.3×`）+ 动态同 OC `384T` Warp，**较旧 PB 暴砍 `-1,989.789 μs`（`-31.3%`），公私双杀原 `#1`（领先 `-109.1 μs`）** | [`submission_h100_g8_1x4_crown.py`](submissions/conv2d_v3/submission_h100_g8_1x4_crown.py) |
+| 🥇 实时 `#1` | A100 `histogram_v3` | **`15.811`** / `21.627` | `108×1024`（每 SM 单 CTA 砍半全局原子争用）+ `4B` 合并步长 + `L2::evict_first 64B` + `4T` 融合归约，**较旧 PB 暴砍 `-2.252 μs`（`-12.5%`），直接刷新 A100 世界纪录** | [`submission_a100_108x1024.py`](submissions/histogram_v3/submission_a100_108x1024.py) |
+| 🥈 新 PB | H100 `vectorsum_v3` | **`75.899`** / **`75.875`** | 零调优 `WS-TMA S2/20K EF` + `b0`-first + 单槽 `acq_rel` 发布，**较旧 PB 砍 `-1.107 μs`（公私抖动仅 `24 ns`），距 `#1` 仅 `+0.938 μs`** | [`submission_h100_s2_20k_1s.py`](submissions/vectorsum_v3/submission_h100_s2_20k_1s.py) |
+| 🥈 新 PB | A100 `vectorsum_v3` | **`129.229`** / `132.004` | 零调优 `108×512 U1×4` + 精确对齐 Ampere 单条缓存行的 **`L2::128B`（`ef128`）** + `b0`-first + 单槽发布（跨 SXM4/PCIe 4/4 分块全胜 `ef64`，SXM4 实测 `126.41 μs`） | [`submission_a100_ef128.py`](submissions/vectorsum_v3/submission_a100_ef128.py) |
+| 🥉 新 PB | H100 `vectoradd_v3` | **`529.333`** / **`529.048`** | 零调优静态 `1024×1` 非对称 `plain` 读 + `st.global.cs` 写，刷新公私双 PB | [`submission_h100_1024_plcs.py`](submissions/vectoradd_v3/submission_h100_1024_plcs.py) |
+
+### 历史开源批次（2026-12-18：4 冠 + 6 PB）
 
 本轮已将 2026-12-18 100 发战役中诞生的 **4 个刷新/夺回全球 `#1` 冠军核** 与 **6 个突破性新 PB 核** 完整开源至 [`submissions/`](submissions/)（全部通过 6/6 Public + Secret 真机硬检）：
 
@@ -132,10 +144,10 @@
 仓库内 [`submissions/`](submissions/) 下的版本均包含 `#!POPCORN leaderboard <name>` 头，安装 [`popcorn-cli`](https://github.com/gpu-mode/popcorn-cli) 后可直接提交实测：
 
 ```bash
+popcorn-cli submit submissions/conv2d_v3/submission_h100_g8_1x4_crown.py --leaderboard conv2d_v3 --gpu H100 --mode leaderboard --no-tui
+popcorn-cli submit submissions/histogram_v3/submission_a100_108x1024.py --leaderboard histogram_v3 --gpu A100 --mode leaderboard --no-tui
+popcorn-cli submit submissions/vectorsum_v3/submission_h100_s2_20k_1s.py --leaderboard vectorsum_v3 --gpu H100 --mode leaderboard --no-tui
 popcorn-cli submit submissions/sort_v3/submission_a100_tag_nibble.py --leaderboard sort_v3 --gpu A100 --mode leaderboard --no-tui
-popcorn-cli submit submissions/grayscale_v3/submission_h100_occ8.py --leaderboard grayscale_v3 --gpu H100 --mode leaderboard --no-tui
-popcorn-cli submit submissions/vectoradd_v3/submission_l4_96k_g12.py --leaderboard vectoradd_v3 --gpu L4 --mode leaderboard --no-tui
-popcorn-cli submit submissions/prefixsum_v3/submission_l4_grid_wt.py --leaderboard prefixsum_v3 --gpu L4 --mode leaderboard --no-tui
 ```
 
 ---
