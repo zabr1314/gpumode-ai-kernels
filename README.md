@@ -1,8 +1,8 @@
 # GPU MODE AI-Orchestrated CUDA Kernels — PMPP v3
 
 <p align="center">
-  <img src="https://img.shields.io/badge/GPU%20MODE-Peak%2016x%20%231%20(11x%20Live)-FFD700?style=for-the-badge&logo=nvidia&logoColor=black" alt="Peak 16x #1 (11x Live)" />
-  <img src="https://img.shields.io/badge/Top--2-17%2F32%20(53.1%25)-10B981?style=for-the-badge" alt="17/32 Top-2" />
+  <img src="https://img.shields.io/badge/GPU%20MODE-Peak%2016x%20%231%20%2811x%20Live%29-FFD700?style=for-the-badge&logo=nvidia&logoColor=black" alt="Peak 16x #1 (11x Live)" />
+  <img src="https://img.shields.io/badge/Top--2-17%2F32%20%2853.1%25%29-10B981?style=for-the-badge" alt="17/32 Top-2" />
   <img src="https://img.shields.io/badge/Non--B200-22%2F24%20Top--3%20%7C%20H100%20Conv2D%20%231-3B82F6?style=for-the-badge" alt="Non-B200 22/24 Top-3" />
   <img src="https://img.shields.io/badge/Ranked-32%2F32%20Full%20Pass-76B900?style=for-the-badge" alt="32/32 Ranked" />
   <img src="https://img.shields.io/badge/Built%20Via-Multi--AI%20Orchestration-6366F1?style=for-the-badge" alt="Multi-AI Orchestration" />
@@ -131,11 +131,17 @@
 
 ---
 
-## 🧭 下一站：大模型训练效率与架构创新（From-Zero Frontier）
+## 🧭 后续演进：从 NVIDIA GPU MODE 走向国产多芯算力与大模型预训练（AI Systems Lab）
 
-打 GPU MODE 只是我从零开始研究 AI 底层系统与高维认知调度的第一站练兵。
+打 GPU MODE 是我们验证「多 AI 红蓝对抗 + 不可篡改真机裁判闭环」的第一站练兵。在此之后，我们已将同一套方法论完整迁移至 **大模型预训练架构优化** 与 **国产多芯底层算力软件栈**（完整 30 秒第三方可核验战绩表见 **[github.com/zabr1314](https://github.com/zabr1314)**）：
 
-深度使用最前沿模型让我切身感受到底层生态与顶级模型能力的贴身肉搏——我真心希望中国大模型能够追上并超越前沿，不在这个时代掉队。目前我已经用极其有限的算力资源，**一边全力冲击大模型训练效率最硬核的开源世界纪录竞赛 Track 3（`modded-nanogpt` 最少训练步数）世界第一，一边探索真正能打破旧范式的新一代大模型架构**。
+- **大模型预训练与架构创新**：
+  - **[`DualPolarMuon`](https://github.com/zabr1314/DualPolarMuon)** *(国内免墙：[GitCode](https://gitcode.com/gcw_jEmkCup3/DualPolarMuon))*：128 场单卡 A100 FineWeb10B 实证开源论文仓（`56/56` 单测、AST 零 `eigh`/零 `svd`），`1.334B MoE -5.15 PPL` / `400M Dense -6.45 PPL`；
+  - **[`KellerJordan/modded-nanogpt#429`](https://github.com/KellerJordan/modded-nanogpt/pull/429)** *(Open PR)*：Track 3 最少训练步数 **`2,275 steps`**（`n=16` H100 种子，`p = 0.00374`）。
+- **国产多芯片底层算力软件栈（15 大顶级仓库 · 24 个在途 Open PR，`0 Merged`）**：
+  - **[`KernelForge v0.7.1` (`ascend-kernel-forge`)](https://github.com/zabr1314/ascend-kernel-forge)** *(国内免墙：[GitCode](https://gitcode.com/gcw_jEmkCup3/ascend-kernel-forge))*：`python -I` 子进程隔离防作弊裁判（`akf gauntlet` **16/16 全拦截、0 误报**）+ 5 角色 `playbook/` + 6 套即插即用硬件 `SKILL.md` + 华为昇腾 910B4 4 条生产级 Transformer 算子链（Warhead #4 单算子 `15/17` 反杀华为官方融合核最高 `1.17×`）；
+  - **[`openkda-multi-backend`](https://github.com/zabr1314/openkda-multi-backend)** *(国内免墙：[GitCode](https://gitcode.com/gcw_jEmkCup3/openkda-multi-backend))*：4 厂商多后端 Kernel Design Agent（MetaX C550 / AMD ROCm / Ascend / CUDA，28/28 单测 + CI 全绿）；
+  - **[`ascend-pdl-rmsnorm-linear`](https://github.com/zabr1314/ascend-pdl-rmsnorm-linear)** *(国内免墙：[GitCode](https://gitcode.com/gcw_jEmkCup3/ascend-pdl-rmsnorm-linear))*：昇腾 910B4 双流 PDL vs 原生 FFTS+ MIX 75/75 端到端实证。
 
 ---
 
