@@ -138,8 +138,8 @@
 - **大模型预训练与架构创新**：
   - **[`DualPolarMuon`](https://github.com/zabr1314/DualPolarMuon)** *(国内免墙：[GitCode](https://gitcode.com/gcw_jEmkCup3/DualPolarMuon))*：128 场单卡 A100 FineWeb10B 实证开源论文仓（`56/56` 单测、AST 零 `eigh`/零 `svd`），`1.334B MoE -5.15 PPL` / `400M Dense -6.45 PPL`；
   - **[`KellerJordan/modded-nanogpt#429`](https://github.com/KellerJordan/modded-nanogpt/pull/429)** *(Open PR)*：Track 3 最少训练步数 **`2,275 steps`**（`n=16` H100 种子，`p = 0.00374`）。
-- **国产多芯片底层算力软件栈（15 大顶级仓库 · 24 个在途 Open PR，`0 Merged`）**：
-  - **[`KernelForge v0.7.1` (`ascend-kernel-forge`)](https://github.com/zabr1314/ascend-kernel-forge)** *(国内免墙：[GitCode](https://gitcode.com/gcw_jEmkCup3/ascend-kernel-forge))*：`python -I` 子进程隔离防作弊裁判（`akf gauntlet` **16/16 全拦截、0 误报**）+ 5 角色 `playbook/` + 6 套即插即用硬件 `SKILL.md` + 华为昇腾 910B4 4 条生产级 Transformer 算子链（Warhead #4 单算子 `15/17` 反杀华为官方融合核最高 `1.17×`）；
+- **国产多芯片底层算力软件栈（5 大芯片架构 × 19 大顶级仓库 · 32 个上游算力 PR：`1 MERGED + 3 APPROVED + 28 OPEN`，华为 CANN 7/7 仓 154/154 官门禁全绿）**：
+  - **[`KernelForge v0.8.0` (`ascend-kernel-forge`)](https://github.com/zabr1314/ascend-kernel-forge)** *(国内免墙：[GitCode](https://gitcode.com/gcw_jEmkCup3/ascend-kernel-forge))*：`python -I` 子进程隔离防作弊裁判（`akf gauntlet` **`20/20` 真实反作弊全拦截、0 误报**）+ 3 条 910B4 BiShengIR 向量化铁律 + 5 角色 `playbook/` + 6 套即插即用硬件 `SKILL.md` + 华为昇腾 910B4 4 条生产级 Transformer 算子链（W8A8 MLP 单算子 `15/17` 反杀华为官方融合核最高 `1.17×`）；
   - **[`openkda-multi-backend`](https://github.com/zabr1314/openkda-multi-backend)** *(国内免墙：[GitCode](https://gitcode.com/gcw_jEmkCup3/openkda-multi-backend))*：4 厂商多后端 Kernel Design Agent（MetaX C550 / AMD ROCm / Ascend / CUDA，28/28 单测 + CI 全绿）；
   - **[`ascend-pdl-rmsnorm-linear`](https://github.com/zabr1314/ascend-pdl-rmsnorm-linear)** *(国内免墙：[GitCode](https://gitcode.com/gcw_jEmkCup3/ascend-pdl-rmsnorm-linear))*：昇腾 910B4 双流 PDL vs 原生 FFTS+ MIX 75/75 端到端实证。
 
